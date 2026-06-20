@@ -2,6 +2,15 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
+.env.local
 .DS_Store
 *.egg-info/
 .venv/
+venv/
+claude.md
+project2_recitation_captions.md
+service-account-key.json
+*-credentials.json
+PROJECT_PLAN.md
+CODE_FLOW.md
+project2_specs.md
