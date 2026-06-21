@@ -10,7 +10,7 @@ system prompt that makes responses cruise planning focused.
 import os
 from google import genai
 from google.genai import types
-from tools import WEATHER_TOOL, TOOL_FUNCTIONS
+from tools import ALL_TOOLS, TOOL_FUNCTIONS
 
 # System prompt is defined here rather than in app.py so it stays server-side
 # and is never transmitted to the client — one layer of defense against prompt
@@ -117,7 +117,7 @@ def send_message(client: genai.Client, chat_history: list[dict]) -> tuple[str, l
         system_instruction=SYSTEM_PROMPT,
         temperature=0.7,
         max_output_tokens=2048,
-        tools=[WEATHER_TOOL],
+        tools=ALL_TOOLS,
     )
 
     response = client.models.generate_content(

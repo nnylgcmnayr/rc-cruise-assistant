@@ -44,3 +44,7 @@ WEATHER_TOOL = types.Tool(
         )
     ]
 )
+
+# Single import point for all tools — add new Tool objects here so assistant.py
+# never needs to change when tools are added.
+ALL_TOOLS = [WEATHER_TOOL]
