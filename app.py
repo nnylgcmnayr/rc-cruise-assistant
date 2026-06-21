@@ -99,10 +99,10 @@ with st.sidebar:
     st.divider()
     st.subheader("Try asking:")
     st.markdown(
-        "- *I want a 7-night Caribbean cruise for two — where should I start?*\n"
-        "- *What's the difference between an Oasis-class and Icon-class ship?*\n"
-        "- *We're stopping in Cozumel, best excursions for non-divers?*\n"
-        "- *Is the Deluxe Beverage Package worth it?*\n"
+        "- *Which Royal Caribbean Group brand fits me — RCI, Celebrity, or Silversea?*\n"
+        "- *We're a couple looking for a European cruise — is Celebrity worth the step up from RCI?*\n"
+        "- *What's actually included in a Silversea fare vs. Celebrity?*\n"
+        "- *We're stopping in Cozumel — best excursions for non-divers?*\n"
         "- *What should I pack for an Alaska sailing in July?*"
     )
     st.divider()
