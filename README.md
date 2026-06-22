@@ -1,6 +1,6 @@
-# Royal Caribbean Cruise Planning Assistant
+# Royal Caribbean Group Cruise Planning Assistant
 
-A conversational AI assistant for planning Royal Caribbean cruises. Built with Streamlit, Google Gemini 2.5 Flash via Vertex AI, and deployed on Google Cloud Run.
+A conversational AI assistant for planning cruises across all three Royal Caribbean Group brands: Royal Caribbean International, Celebrity Cruises, and Silversea. Built with Streamlit, Google Gemini 2.5 Flash via Vertex AI, and deployed on Google Cloud Run.
 
 ## Repository Structure
 

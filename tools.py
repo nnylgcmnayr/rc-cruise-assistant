@@ -6,7 +6,8 @@ registers those functions with Gemini and maps their names to callables so the
 dispatch loop in assistant.py can invoke whichever tool the model requests.
 
 To add a new tool: implement it in its own module, import it here, add it to
-TOOL_FUNCTIONS, and add a FunctionDeclaration to the relevant Tool object.
+TOOL_FUNCTIONS, add a FunctionDeclaration to the relevant Tool object, and
+add that Tool to ALL_TOOLS. No changes required to assistant.py.
 """
 
 from google.genai import types
