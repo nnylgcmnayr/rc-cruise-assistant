@@ -6,6 +6,9 @@ then forwards the full history to the Gemini client on each user message so
 the model has context from the entire session.
 """
 
+import hmac
+import os
+
 import streamlit as st
 from assistant import get_client, send_message
 
@@ -17,7 +20,48 @@ st.set_page_config(
     layout="centered",
 )
 
-# Session state initialization 
+
+def require_passcode() -> None:
+    """
+    Block the app behind a shared demo passcode read from APP_PASSCODE.
+
+    The Cloud Run URL is public, and every chat message is a billed Vertex AI
+    call, so the gate keeps bots and link-crawlers from spending the budget.
+    This is deliberately lightweight — it's a speed bump for a portfolio demo,
+    not real user authentication (no per-user accounts, and the code can be
+    shared onward).
+    """
+    expected = os.environ.get("APP_PASSCODE")
+    if not expected:
+        # Fail closed: a missing passcode most likely means a misconfigured
+        # deploy, and silently running ungated would defeat the point.
+        st.error("APP_PASSCODE is not set. Set it locally or via --set-env-vars at deploy time.")
+        st.stop()
+
+    if st.session_state.get("unlocked"):
+        return
+
+    st.title("🚢 Royal Caribbean Cruise Planner")
+    st.write("This is a portfolio demo. Enter the access code to continue.")
+    with st.form("passcode_form"):
+        attempt = st.text_input("Access code", type="password")
+        submitted = st.form_submit_button("Enter")
+
+    # compare_digest avoids leaking how many leading characters matched
+    # through response timing, which a plain == comparison can.
+    if submitted and hmac.compare_digest(attempt.encode(), expected.encode()):
+        st.session_state.unlocked = True
+        st.rerun()
+    elif submitted:
+        st.error("Incorrect access code.")
+    st.stop()
+
+
+# Gate runs before the Gemini client is built so locked-out visitors never
+# trigger credential lookups or model calls.
+require_passcode()
+
+# Session state initialization
 
 # chat_history holds the conversation as {role, text} dicts. This persists
 # across Streamlit reruns within the same browser session.
